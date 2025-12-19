@@ -6,13 +6,13 @@ The project demonstrates core **network programming** concepts such as raw packe
 
 ---
 
-## 🚀 Features Implemented
+## Features Implemented
 
 ### **Phase 1: Interface Discovery & Basic Capture** (5 marks)
-✅ Automatic detection and listing of all network interfaces  
-✅ User-friendly interface selection menu  
-✅ Real-time packet capture with live display  
-✅ Graceful interrupt handling (`Ctrl + C` → menu, `Ctrl + D` → exit)
+Automatic detection and listing of all network interfaces  
+User-friendly interface selection menu  
+Real-time packet capture with live display  
+Graceful interrupt handling (`Ctrl + C` → menu, `Ctrl + D` → exit)
 
 ---
 
@@ -39,31 +39,31 @@ The project demonstrates core **network programming** concepts such as raw packe
 ---
 
 ### **Phase 3: Packet Filtering** (2 marks)
-✅ HTTP filter (`tcp port 80`)  
-✅ HTTPS filter (`tcp port 443`)  
-✅ DNS filter (`port 53`)  
-✅ ARP filter  
-✅ TCP filter (all TCP traffic)  
-✅ UDP filter (all UDP traffic)
+HTTP filter (`tcp port 80`)  
+HTTPS filter (`tcp port 443`)  
+DNS filter (`port 53`)  
+ARP filter  
+TCP filter (all TCP traffic)  
+UDP filter (all UDP traffic)
 
 ---
 
 ### **Phase 4: Packet Storage** (2 marks)
-✅ Stores up to **10 000 packets** per session  
-✅ Automatic memory management (clears old session on new capture)  
-✅ Error handling for empty sessions
+Stores up to **10 000 packets** per session  
+Automatic memory management (clears old session on new capture)  
+Error handling for empty sessions
 
 ---
 
 ### **Phase 5: Detailed Packet Inspection** (6 marks)
-✅ Session summary with packet ID, timestamp, and protocol summary  
-✅ Detailed inspection showing all header fields with raw and decoded values  
-✅ Complete packet hex dump with offset, hex bytes & ASCII representation  
-✅ Error handling for invalid packet IDs
+Session summary with packet ID, timestamp, and protocol summary  
+Detailed inspection showing all header fields with raw and decoded values  
+Complete packet hex dump with offset, hex bytes & ASCII representation  
+Error handling for invalid packet IDs
 
 ---
 
-## 🧩 Project Structure
+## Project Structure
 
 ```
 cshark/
@@ -82,7 +82,7 @@ cshark/
 
 ---
 
-## ⚙️ Compilation & Execution
+## Compilation & Execution
 
 ### **Requirements**
 - GCC compiler  
@@ -104,51 +104,7 @@ sudo ./cshark
 
 ---
 
-## 🧠 How to Use C-Shark
-
-### **Step 1 – Interface Selection**
-At launch, all network interfaces are listed.  
-Example: using **en0 (Wi-Fi)** for testing and verification.
-
-### **Step 2 – Main Menu**
-```
-1. Start Sniffing (All Packets)
-2. Start Sniffing (With Filters)
-3. Inspect Last Session
-4. Exit C-Shark
-```
-
-### **Step 3 – Capture Packets**
-- **Option 1:** Capture all network traffic with real-time decoding  
-- **Option 2:** Capture only specific protocol traffic  
-Press `Ctrl + C` to stop and return to menu.
-
-### **Step 4 – Inspect Captured Packets**
-- View session summary  
-- Enter packet ID for complete analysis
-
----
-
-## 🧪 Verification & Testing
-
-**Interface Used:** `en0` (primary Wi-Fi)  
-**Platform:** macOS  
-**Test Date:** October 16 2025
-
-### **Why en0?**
-- Provides real network traffic with all protocol types  
-- Supports Ethernet framing for proper L2 decoding  
-- Allows capture of TCP, UDP, ARP, IPv6 packets
-
----
-
-### ✅ **Verified Functionality**
-
-(Full verification content omitted here for brevity but included in original text.)
-
----
-
-## ⚙️ Implementation Details
+## Implementation Details
 
 ### **Key Technologies**
 - **libpcap** – Packet capture library for low-level network access  
@@ -165,12 +121,3 @@ typedef struct {
 ```
 
 ---
-
-## ⚠️ Known Limitations & Notes
-- **Loopback Interface (lo0):** Different link-layer format on macOS → L3+ decoding may fail.  
-  → Use `en0` for testing.  
-- **Payload Display:** Only first 64 bytes shown in live mode; full available in inspection mode.  
-- **Protocol Support:** IPv4, IPv6, ARP, TCP, UDP implemented; ICMP/ICMPv6 identified but not decoded.  
-- **Root Privileges:** Required for raw packet capture.  
-- **Storage Limit:** 10 000 packets per session.  
-- **Control Packets:** TCP packets with only control flags (SYN, ACK, FIN, RST) have no L7 payload — correct behavior.
